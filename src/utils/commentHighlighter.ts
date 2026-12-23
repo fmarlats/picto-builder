@@ -95,8 +95,9 @@ export function highlightNamesInComment(text: string, pictos: PictoItem[], skill
     return '';
   }
 
-  // First highlight picto names
-  let highlightedText = highlightPictoNames(text, pictos);
+  // Shared comments are plain text. Only the catalog highlights may add HTML.
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let highlightedText = highlightPictoNames(escaped, pictos);
 
   // Then highlight skill names
   // We need to be careful not to highlight inside already highlighted spans

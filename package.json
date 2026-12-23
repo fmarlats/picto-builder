@@ -10,16 +10,22 @@
     "update-sitemap": "node -e \"const fs=require('fs');const date=new Date().toISOString().split('T')[0];const sitemap='<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<urlset xmlns=\\\"http://www.sitemaps.org/schemas/sitemap/0.9\\\">\\n  <url>\\n    <loc>https://www.expedition33builds.com/</loc>\\n    <lastmod>'+date+'</lastmod>\\n    <changefreq>weekly</changefreq>\\n    <priority>1.0</priority>\\n  </url>\\n  <url>\\n    <loc>https://www.expedition33builds.com/popular/</loc>\\n    <lastmod>'+date+'</lastmod>\\n    <changefreq>daily</changefreq>\\n    <priority>0.8</priority>\\n  </url>\\n</urlset>\\n';fs.writeFileSync('public/sitemap.xml',sitemap);console.log('✅ Sitemap updated with date:',date);\""
   },
   "dependencies": {
-    "vue": "^3.5.13",
-    "vue-router": "4"
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/lato": "^5.3.1",
+    "@phosphor-icons/vue": "^2.2.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
-    "@unhead/vue": "^2.1.15",
-    "@vitejs/plugin-vue": "^5.2.3",
-    "@vue/tsconfig": "^0.7.0",
-    "typescript": "~5.8.3",
-    "vite": "^6.3.5",
-    "vite-ssg": "^28.3.0",
-    "vue-tsc": "^2.2.8"
+    "@unhead/vue": "^3.5.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/tsconfig": "^0.9.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.5",
+    "vite-ssg": "^29.1.0",
+    "vue-tsc": "^3.4.4"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   }
 }

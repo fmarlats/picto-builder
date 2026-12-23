@@ -66,7 +66,7 @@ onUnmounted(() => {
       <div class="popover-type">{{ picto.type }}</div>
     </div>
     <div class="popover-cost">
-      <img src="../assets/lumina.png" alt="Lumina" class="lumina-icon" /> {{ picto.cost }}
+      {{ picto.cost }} LP
     </div>
     <div class="popover-effect">{{ picto.effect }}</div>
   </div>
@@ -76,12 +76,12 @@ onUnmounted(() => {
 .picto-popover {
   position: fixed;
   z-index: 9999;
-  background-color: #333;
+  background-color: #121415;
   border-radius: 6px;
   padding: 12px;
   width: 280px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-  border: 1px solid #555;
+  border: 1px solid var(--rule);
   pointer-events: none; /* Ensures the popover doesn't interfere with mouse events */
   animation: fade-in 0.2s ease-out;
   user-select: none; /* Prevents text selection */
@@ -123,14 +123,9 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #ffcc00;
+  color: var(--gold);
   font-weight: bold;
   margin-bottom: 8px;
-}
-
-.lumina-icon {
-  width: 16px;
-  height: 16px;
 }
 
 .popover-effect {

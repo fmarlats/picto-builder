@@ -13,7 +13,8 @@ export default defineConfig({
   preview: {
     port: 4174
   },
-  resolve: {
+  build: {
+    assetsInlineLimit: 0,
   },
   // vite-ssg: emit dist/popular/index.html (not popular.html) so /popular/ resolves
   // to a 200 on Scaleway object storage and matches the sitemap's trailing-slash URL.

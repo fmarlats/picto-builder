@@ -24,11 +24,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2) Install Node.js (version 20 LTS) and enable npm dependency caching
+      # 2) Install Node.js and enable npm dependency caching
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       # 3) Install project dependencies reproducibly from package-lock.json.

@@ -72,7 +72,7 @@ export function shouldShowSummaryTab(url: string): boolean {
  * @returns A complete URL with the build name as a query parameter and hash
  */
 export function createUrlWithSlug(buildName: string, hash: string, showSummary: boolean = true): string {
-  const baseUrl = window.location.origin;
+  const baseUrl = window.location.origin + '/';
 
   // Start with build name parameter if it exists
   let queryParams = buildName ? `?b=${encodeURIComponent(buildName)}` : '?';

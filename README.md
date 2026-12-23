@@ -9,7 +9,7 @@ Expedition 33 Builds provides an interactive interface to plan and communicate i
 - Select a **character** from the available roster.
 - Pick up to **6 skills** for that character, each with its **AP cost** and effect description.
 - Browse all available **Pictos**, including their levels and attribute values.
-- Mark Pictos as **Luminas** (for cost tracking) or as **Pictos** (for attribute summaries) using distinct selection modes.
+- Use the **Picto** and **Lumina** diamonds to switch between equipping an item and spending Lumina points. Open an item by name to change its level.
 - See a live **summary view** of your chosen character, skills, Pictos, Lumina total cost, and aggregated attributes.
 - **Share builds via URL encoding**: the entire build (selected items, levels, title, and comments) is encoded into the URL so others can open it and see exactly the same configuration.
 
@@ -17,6 +17,15 @@ The production site is available at: https://www.expedition33builds.com
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
 
 
+
+### Artwork sources
+
+The artwork is served locally. The project license covers the code. Game art belongs to its respective owners.
+
+- The six AVIF portraits match [Sandfall’s character page](https://www.expedition33.com/overview/characters), including the alternate Lune portrait. The [panorama](https://static.wixstatic.com/media/52610a_3d3a6cda4c724781b0ef9ce36b36c249~mv2.jpg), [sidebar texture](https://static.wixstatic.com/media/52610a_549edd34a6334553b74ade3490813210~mv2.webp) and [33 mark](https://static.wixstatic.com/media/98aef2_683cb4d0e86b4cae8b1cf8a1f5343850~mv2.png) come from the official website.
+- The 163 skill icons in `src/assets/skills/` use the skill IDs in `characters.json`. Each record links to its [Gamer Guides skill entry](https://www.gamerguides.com/clair-obscur-expedition-33/database/skills/gustave/from-fire).
+- Pictos and their Lumina effects share one entry in [icons.json](src/assets/pictos/icons.json). For 210 items, the colored glyphs come from [AstraVoy](https://astravoy.net/expedition-33/pictos). The shapes follow the [For Those Who Come After Codex](https://forthosewhocomeafter.com/codex/pictos), which differs on four base game and fifteen DLC assignments. Spot checks used a [base game screenshot](https://www.gamerguides.com/assets/media/17/391/best_pictos_and_lumina_abilities_clair_obscur_expedition_33-e17abe39.jpg) and [DLC screenshots](https://gamedrive.pl/clair-obscur-expedition-33-jak-znalezc-wszystkie-nowe-pikto-w-szkicach-verso/). The cyan LP symbol is cropped from the same base game screenshot.
+- The remaining 23 entries use the category artwork displayed on their [Gamer Guides pages](https://www.gamerguides.com/clair-obscur-expedition-33/database/pictos/support/auto-1-hp). Their exact in-game symbols are unverified. These entries are marked by `gg-*.webp` in the map.
 
 ## 2. Data Files
 
@@ -29,7 +38,7 @@ The application loads its game data from static JSON files under `src/assets`.
 - **Structure (per character):**
   - `id` *(number)* – unique character identifier.
   - `name` *(string)* – character name (e.g. `"Gustave"`).
-  - `icon` *(string)* – filename for the character image (e.g. `"gustave.avif"`), resolved in the UI via a local asset map.
+  - `icon` *(string)* – portrait filename under `src/assets/`.
   - `skills` *(array of objects)* – list of skills available to this character.
 - **Structure (per skill in `skills`):**
   - `id` *(number)* – unique numeric skill ID (used for selection and URL encoding).
@@ -81,7 +90,7 @@ This project is a Vue 3 + TypeScript + Vite application. It can be developed and
 
 ### 3.1 Prerequisites
 
-- **Node.js** 20 LTS or newer (matches the CI configuration).
+- **Node.js** 24.15+ on the 24.x line (used in CI), 22.22.2+ on the 22.x line, or 26+.
 - **npm** (comes with Node.js).
 
 ### 3.2 Install dependencies
@@ -89,7 +98,7 @@ This project is a Vue 3 + TypeScript + Vite application. It can be developed and
 From the project root:
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 3.3 Run the development server
